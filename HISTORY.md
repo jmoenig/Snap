@@ -4,6 +4,7 @@
 
 ### 2026-11-28
 * fixed a button layout glitch in the presentations library
+* removed a duplicate sound (kitten.wav), thanks, @vblackmar
 
 ### 2026-11-27
 * extensions: prevent animation of stage resizing when warped
