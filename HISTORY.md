@@ -2,6 +2,9 @@
 
 ## in development:
 
+## 12.4.2:
+* removed kitten.wav entry from the pwa cache
+
 ### 2026-11-29
 * removed kitten.wav entry from the pwa cache
 * prepared v12.4.2 patch
