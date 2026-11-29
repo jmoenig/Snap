@@ -2,6 +2,9 @@
 
 ## in development:
 
+### 2026-11-29
+* removed kitten.wav entry from the pwa cache
+
 ## 12.4.1:
 * **New Features:**
     * new "lock/unlock" feature for hat blocks (in the context menu, used for cursed pedagogical puzzles, sigh!), affixes the block to the scripting area, making it undraggable
