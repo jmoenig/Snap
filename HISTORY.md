@@ -2,8 +2,13 @@
 
 ## in development:
 
+## 12.4.3:
+* **Notable Changes:**
+    * reverted recent changes to the evaluation of unevaluated input slots
+
 ### 2026-11-30
 * threads: reverted recent changes to unevaluated input slot behavior
+* prepared v12.4.3 patch
 
 ## 12.4.2:
 * removed kitten.wav entry from the pwa cache
