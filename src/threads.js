@@ -67,7 +67,7 @@ SpeechBubbleMorph*/
 
 /*jshint esversion: 11, bitwise: false, evil: true*/
 
-modules.threads = '2026-November-11';
+modules.threads = '2026-November-30';
 
 var ThreadManager;
 var Process;

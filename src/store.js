@@ -63,7 +63,7 @@ Project, CustomHatBlockMorph, SnapVersion, ADT_SlotMorph, SnapTranslator*/
 
 // Global stuff ////////////////////////////////////////////////////////
 
-modules.store = '2026-October-16';
+modules.store = '2026-November-26';
 
 // XML_Serializer ///////////////////////////////////////////////////////
 /*
@@ -1043,9 +1043,9 @@ SnapSerializer.prototype.loadObject = function (object, model) {
             console.log(object.name + ': missing costume to wear');
         } else {
             costume = this.loadValue(node, object);
-            if (costume.loaded) {
+            if (costume?.loaded) {
                 object.wearCostume(costume, true);
-            } else {
+            } else if (!isNil(costume)) {
                 costume.loaded = function () {
                     this.loaded = true;
                     object.wearCostume(costume, true);
@@ -1693,7 +1693,12 @@ SnapSerializer.prototype.loadBlock = function (model, isReporter, object) {
     if (block === null) {
         block = this.obsoleteBlock(isReporter);
     }
-    block.isDraggable = true;
+    if (model.attributes.locked === 'true') {
+        block.isLockedUp = true;
+        block.isDraggable = false;
+    } else {
+        block.isDraggable = true;
+    }
     inputs = block.inputs();
     model.children.forEach((child, i) => {
         if (child.tag === 'variables') {
@@ -2389,7 +2394,7 @@ StageMorph.prototype.toXML = function (serializer) {
         this.enableCodeMapping,
         this.enableInheritance,
         this.enableSublistIDs,
-        normalizeCanvas(this.trailsCanvas, true).toDataURL('image/png'),
+        normalizeCanvas(this.penTrails(), true).toDataURL('image/png'),
 
         // current costume, if it's not in the wardrobe
         !costumeIdx && this.costume ?
@@ -2701,8 +2706,9 @@ BlockMorph.prototype.toXML = BlockMorph.prototype.toScriptXML = function (
 
 BlockMorph.prototype.toBlockXML = function (serializer) {
     return serializer.format(
-        '<block s="@">%%</block>',
+        '<block s="@"%>%%</block>',
         this.selector,
+        this.isLockedUp ? ' locked="true"' : '',
         serializer.store(this.inputs()),
         this.comment ? this.comment.toXML(serializer) : ''
     );

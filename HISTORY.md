@@ -2,6 +2,62 @@
 
 ## in development:
 
+## 12.4.3:
+* **Notable Changes:**
+    * reverted recent changes to the evaluation of unevaluated input slots
+
+### 2026-11-30
+* threads: reverted recent changes to unevaluated input slot behavior
+* prepared v12.4.3 patch
+
+## 12.4.2:
+* removed kitten.wav entry from the pwa cache
+
+### 2026-11-29
+* removed kitten.wav entry from the pwa cache
+* prepared v12.4.2 patch
+
+## 12.4.1:
+* **New Features:**
+    * new "lock/unlock" feature for hat blocks (in the context menu, used for cursed pedagogical puzzles, sigh!), affixes the block to the scripting area, making it undraggable
+* **Notable Changes:**
+    * changed evaluation of special form ("unevaluated") slots to actually eval variable getters and reporters claiming to report a function, reporter, or script. This makes the behavior of unevaluated slots consistent with rings. Some existing projects might need to be updated for this change.
+* **Notable Fixes:**
+    * made buttons in the presentations library permanent so they survive project-save
+    * fixed "obj_name" for off-IDE objects
+    * fixed an occasional costume deserialization glitch
+    * fixed an occasional serialization bug for hidden stages (now that we have them, sigh!)
+    * prevent programmatic animation of stage resizing when warped
+    * removed a duplicate sound (kitten.wav), thanks, @vblackmar
+* **Translation Updates:**
+    * German
+    * Catalan
+    * Spanish
+
+### 2026-11-28
+* fixed a button layout glitch in the presentations library
+* removed a duplicate sound (kitten.wav), thanks, @vblackmar
+* prepared v12.4.1 patch
+
+### 2026-11-27
+* extensions: prevent animation of stage resizing when warped
+
+### 2026-11-26
+* Catalan and Spanish translation update, thanks, Joan!
+* presentation library update (permanent buttons, restored after translation PR)
+* blocks, store: new "lock" feature for hat blocks (used for cursed pedagogical puzzles)
+* German translation update ('lock', 'unlock')
+* threads: changed evaluation of special form ("unevaluated") slots to actually eval variable getters and reporters claiming to report a function, reporter, or script. This makes the behavior of unevaluated slots consistent with rings.
+
+### 2026-11-25
+* store: fixed an occasional serialization bug for hidden stages (now that we have them, sigh!)
+* extensions: fixed "obj_name" for off-IDE objects
+* made buttons in the presentations library permanent so they survive project-save
+* store: fixed an occasional costume deserialization glitch
+
+### 2026-11-23
+* updated German translation with cardinal directions
+
 ## 12.4.0:
 * **New Features:**
     * new special slot type "emoji" for displaying emoji characters, including in drop-down menus, with meta-programming support (slot type 26)
