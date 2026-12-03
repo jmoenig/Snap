@@ -2,6 +2,15 @@
 
 ## in development:
 
+## 12.4.4:
+* **Notable Changes:**
+    * adjusted evaluation of empty input slots inside rings to evaluate the empty slot instead of looking up a null value when no arguments are passed. This way the empty slot's default value gets used instead of a null value, which is useful for empty list slots, because they can evaluate to an empty list instead of an empty text now
+
+### 2026-12-03
+* threads: adjusted evaluation of empty input slots inside rings to evaluate the empty slot instead of looking up a null value when no arguments are passed. This way the empty slot's default value gets used instead of a null value, which is useful for empty list slots, because they can evaluate to an empty list instead of an empty text now
+* enabled Santa Hats ;)
+* prepared v12.4.4 patch
+
 ## 12.4.3:
 * **Notable Changes:**
     * reverted recent changes to the evaluation of unevaluated input slots
