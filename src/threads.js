@@ -67,7 +67,7 @@ SpeechBubbleMorph*/
 
 /*jshint esversion: 11, bitwise: false, evil: true*/
 
-modules.threads = '2026-November-30';
+modules.threads = '2026-December-03';
 
 var ThreadManager;
 var Process;
@@ -1306,6 +1306,12 @@ Process.prototype.evaluateInput = function (input) {
         } else {
             ans = this.context.variables.getVar(input.bindingID);
         }
+        if (ans === Symbol.for('empty')) {
+            ans = input.evaluate();
+            if (ans && this.isAutoLambda(input)) {
+                ans = this.reify(ans, new List());
+            }
+        }
     } else {
         ans = input.evaluate();
         if (ans && this.isAutoLambda(input)) {
@@ -1459,6 +1465,12 @@ Process.prototype.evaluateNextInputSet = function (element) {
                         }
                     } else {
                         ans = this.context.variables.getVar(exp.bindingID);
+                    }
+                    if (ans === Symbol.for('empty')) {
+                        ans = exp.evaluate();
+                        if (ans && this.isAutoLambda(exp)) {
+                            ans = this.reify(ans, new List());
+                        }
                     }
                 } else {
                     ans = exp.evaluate();
@@ -10940,7 +10952,7 @@ VariableFrame.prototype.getVar = function (name, proc) {
     }
     if (typeof name === 'number') {
         // empty input with a Binding-ID called without an argument
-        return '';
+        return Symbol.for('empty');
     }
     if (proc?.isSilentVar) {
         // don't throw an error inside a user-scripted dynamic dropdown etc.
