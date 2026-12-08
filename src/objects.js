@@ -96,7 +96,7 @@ CustomBlockDefinition, exportEmbroidery, CustomHatBlockMorph, HandMorph*/
 
 /*jshint esversion: 11*/
 
-modules.objects = '2026-November-08';
+modules.objects = '2026-November-29';
 
 var SpriteMorph;
 var StageMorph;
@@ -13374,7 +13374,7 @@ StageMorph.prototype.allAssets = function () {
         charted = [];
 
     function collect(item) {
-        if (!assets.includes(item)) {
+        if (!isNil(item) && !assets.includes(item)) {
             assets.push(item);
         }
     }

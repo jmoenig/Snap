@@ -7,7 +7,7 @@ if (self.location.hostname === 'localhost' ||
     // Prevent caching during development
     cacheBuster = Date.now();
 }
-var snapVersion = '12.4.0',
+var snapVersion = '12.4.4',
     cacheName = `snap-pwa-${snapVersion}`,
     filesToCache = [
         'snap.html',
@@ -846,7 +846,6 @@ var snapVersion = '12.4.0',
         'Sounds/Dog1.wav',
         'Sounds/Dog2.wav',
         'Sounds/FingerSnap.wav',
-        'Sounds/Kitten.wav',
         'Sounds/Laugh-female.wav',
         'Sounds/Laugh-male1.wav',
         'Sounds/Laugh-male2.wav',
