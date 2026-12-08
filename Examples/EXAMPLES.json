@@ -38,5 +38,9 @@
   {
     "fileName": "vee.xml",
     "name": "Vee"
+  },
+  {
+    "fileName": "sin-y-visualization.xml",
+    "name": "Sin Y visualization"
   }
 ]
