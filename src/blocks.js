@@ -2891,7 +2891,7 @@ SyntaxElementMorph.prototype.showBubble = function (
         };
 
     } else if (value instanceof Sound) {
-        morphToShow = new SymbolMorph('notes', 30);
+        morphToShow = new SoundIconMorph(value);
 
         // support sounds to be dragged out of result bubbles:
         morphToShow.isDraggable = !SpriteMorph.prototype.disableDraggingData;
