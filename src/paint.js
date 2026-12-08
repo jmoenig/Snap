@@ -237,6 +237,10 @@ PaintEditorMorph.prototype.buildEdits = function () {
         "undo",
         function () {paper.undo(); }
     ));
+    this.edits.add(this.pushButton(
+        "redo",
+        function () {paper.redo(); }
+    ));
 
     this.edits.add(this.pushButton(
         "clear",
@@ -650,6 +654,7 @@ PaintCanvasMorph.prototype.init = function (shift) {
     };
     this.brushBuffer = [];
     this.undoBuffer = [];
+    this.redoBuffer = [];
     this.isShiftPressed = shift || function () {
         var key = this.world().currentKey;
         return (key === 16);
@@ -687,6 +692,7 @@ PaintCanvasMorph.prototype.updateAutomaticCenter = function () {
 };
 
 PaintCanvasMorph.prototype.scale = function (x, y) {
+    this.cacheUndo();
     this.updateAutomaticCenter();
     this.mask = newCanvas(this.extent(), true);
     var c = newCanvas(this.extent(), true);
@@ -711,13 +717,32 @@ PaintCanvasMorph.prototype.cacheUndo = function () {
     var cachecan = newCanvas(this.extent(), true);
     this.merge(this.paper, cachecan);
     this.undoBuffer.push(cachecan);
+    this.redoBuffer = [];
 };
 
 PaintCanvasMorph.prototype.undo = function () {
     if (this.undoBuffer.length > 0) {
+        var cachecan = newCanvas(this.extent(), true);
+        this.merge(this.paper, cachecan);
+        this.redoBuffer.push(cachecan);
+
         this.paper = newCanvas(this.extent(), true);
-        this.mask.width = this.mask.width + 1 - 1;
+        this.mask = newCanvas(this.extent(), true);
         this.merge(this.undoBuffer.pop(), this.paper);
+        this.drawNew();
+        this.changed();
+    }
+};
+
+PaintCanvasMorph.prototype.redo = function () {
+    if (this.redoBuffer.length > 0) {
+        var cachecan = newCanvas(this.extent(), true);
+        this.merge(this.paper, cachecan);
+        this.undoBuffer.push(cachecan);
+
+        this.paper = newCanvas(this.extent(), true);
+        this.mask = newCanvas(this.extent(), true);
+        this.merge(this.redoBuffer.pop(), this.paper);
         this.drawNew();
         this.changed();
     }
@@ -736,6 +761,7 @@ PaintCanvasMorph.prototype.centermerge = function (a, b) {
 };
 
 PaintCanvasMorph.prototype.clearCanvas = function () {
+    this.cacheUndo();
     this.buildContents();
     this.drawNew();
     this.changed();
