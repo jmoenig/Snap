@@ -163,15 +163,15 @@ SpriteMorph.prototype.categories =
     ];
 
 SpriteMorph.prototype.blockColor = {
-    motion : new Color(74, 108, 212),
-    looks : new Color(143, 86, 227),
-    sound : new Color(207, 74, 217),
-    pen : new Color(0, 161, 120),
+    motion : new Color(32, 102, 214),
+    looks : new Color(129, 71, 214),
+    sound : new Color(200, 67, 209),
+    pen : new Color(0, 168, 126),
     control : new Color(230, 168, 34),
-    sensing : new Color(4, 148, 220),
-    operators : new Color(98, 194, 19),
+    sensing : new Color(0, 142, 250),
+    operators : new Color(31, 207, 0),
     variables : new Color(243, 118, 29),
-    lists : new Color(217, 77, 17),
+    lists : new Color(199, 60, 0),
     other: new Color(150, 150, 150)
 };
 
