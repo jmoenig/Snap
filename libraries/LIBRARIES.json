@@ -317,6 +317,93 @@
     }
   },
   {
+    "fileName": "extra_sound_blocks.xml",
+    "name": "Extra sound blocks",
+    "description": "Gives extra sound blocks",
+    "searchData": [
+      "extra sounds",
+      "muted?"
+    ],
+    "categories": [
+      "sound"
+    ],
+    "translations": {
+      "de": {
+        "searchData": [
+          "vzusätzliche Geräusche",
+          "Stummgeschaltet?"
+        ]
+      },
+      "ca": {
+        "name": "Blocs de so addicionals",
+        "description": "Proporciona blocs de so addicionals.",
+        "searchData": [
+          "sons addicionals",
+          "Silenciat?"
+        ]
+      },
+      "zh_CN": {
+        "name": "额外的隔音块",
+        "description": "提供额外的音效方块"
+      }
+    }
+  },
+  {
+    "fileName": "smooth-blocks.xml",
+    "name": "Smooth blocks",
+    "description": "Gives smooth animation blocks",
+    "searchData": [
+      "smooth",
+      "animation",
+      "motion",
+      "tween",
+      "tweening"
+    ],
+    "categories": [
+      "motion",
+      "looks"
+    ],
+    "translations": {
+      "de": {
+        "name": "Glatte Blöcke",
+        "description": "Sorgt für flüssige Animationsblöcke",
+        "searchData": [
+          "flüssig",
+          "Animation",
+          "Bewegung",
+          "Zwischenbild",
+          "Zwischenbildberechnung"
+        ]
+      },
+      "hi": {
+        "name": "चिकने ब्लॉक",
+        "description": "स्मूथ एनीमेशन ब्लॉक देता है",
+        "searchData": [
+          "स्मूथ",
+          "एनिमेशन",
+          "मोशन",
+          "ट्वीन",
+          "ट्वीनिंग"
+        ]
+      },
+      "ja_HIRA": {
+        "name": "滑らかなブロック",
+        "description": "滑らかなアニメーションブロックを実現します",
+        "searchData": [
+          "スムーズ",
+          "アニメーション",
+          "モーション",
+          "トゥイーン",
+          "トゥイーン処理"
+        ]
+      },
+      "zh_CN": {
+        "name": "平滑方块",
+        "description": "提供流畅的动画模块"
+      }
+    }
+  },
+  {
     "fileName": "presentations_module.xml",
     "name": "Presentations",
     "description": "Create simple slide shows and presentations, mixing text, typography, images and animations, and provide localizations and translations for them",
@@ -2989,9 +3076,6 @@
         "searchData": [
           "prova de forma segura reportant _ i si _ reportant _\rpl"
         ]
-      },
-      "ca": {
-        "name": "Detecta errores"
       },
       "it": {
         "name": "Intercettazione degli errori"
