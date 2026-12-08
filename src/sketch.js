@@ -946,6 +946,7 @@ VectorPaintEditorMorph.prototype.init = function () {
     this.resizing = false;
     this.lastDragPosition = null;
     this.history = []; // shapes history, for undo purposes
+    this.redoHistory = []; // shapes history, for redo purposes
     this.clipboard = []; // copied objects ready to be pasted
     this.currentShape = null; // object being currently edited
 
@@ -964,6 +965,15 @@ VectorPaintEditorMorph.prototype.buildEdits = function () {
             'undo',
             function () {
                 myself.undo();
+            }
+        )
+    );
+
+this.edits.add(
+        this.pushButton(
+            'redo',
+            function () {
+                myself.redo();
             }
         )
     );
@@ -1147,6 +1157,12 @@ VectorPaintEditorMorph.prototype.openIn = function (
             /* Ctrl + Z */
                 if (myself.ctrl) {
                     myself.undo();
+                }
+            break;
+            /* Ctrl + Y */
+            case 89:
+                if (myself.ctrl) {
+                    myself.redo();
                 }
             break;
             case 67:
@@ -1635,6 +1651,7 @@ VectorPaintEditorMorph.prototype.ok = function () {
 // Undo support
 
 VectorPaintEditorMorph.prototype.updateHistory = function () {
+    this.redoHistory = [];
     this.history.push(this.shapes.map(function (shape) {
         return shape.copy();
     }));
@@ -1649,12 +1666,33 @@ VectorPaintEditorMorph.prototype.undo = function () {
  		shape.drawOn(paper);
  	}
 
+    this.redoHistory.push(this.shapes.map(function (shape) {
+        return shape.copy();
+    }));
+
     while (this.shapes.length && oldSum == newSum) {
         this.shapes = this.history.pop() || [];
         this.shapes.forEach(draw);
         newSum = this.checksum();
     }
 
+    this.clearSelection();
+};
+
+VectorPaintEditorMorph.prototype.redo = function () {
+    var paper = this.paper,
+        snapshot = this.redoHistory.pop();
+
+    if (!snapshot) {
+        return;
+    }
+
+    this.shapes = snapshot.map(function (shape) {
+        return shape.copy();
+    });
+    this.shapes.forEach(function (shape) {
+        shape.drawOn(paper);
+    });
     this.clearSelection();
 };
 
