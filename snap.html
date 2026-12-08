@@ -56,7 +56,7 @@
                     navigator.serviceWorker.register('sw.js');
                 }
                 world = new WorldMorph(document.getElementById('world'));
-                new IDE_Morph().openIn(world);
+                new IDE_Morph({"noCloud": true}).openIn(world);
                 requestAnimationFrame(loop);
             };
 
