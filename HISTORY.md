@@ -2,6 +2,15 @@
 
 ## in development:
 
+## 12.4.5:
+* **Notable Fixes:**
+    * fixed a serialization bug for variadic lambdas
+
+### 2026-12-11
+* threads: fixed a serialization bug for variadic lambdas
+* blocks: added codeLabel function (internal, experimental)
+* prepared v12.4.5 patch
+
 ## 12.4.4:
 * **Notable Changes:**
     * adjusted evaluation of empty input slots inside rings to evaluate the empty slot instead of looking up a null value when no arguments are passed. This way the empty slot's default value gets used instead of a null value, which is useful for empty list slots, because they can evaluate to an empty list instead of an empty text now
