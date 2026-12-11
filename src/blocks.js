@@ -164,7 +164,7 @@ CustomHatBlockMorph, GrayPaletteMorph, ZOOM*/
 
 // Global stuff ////////////////////////////////////////////////////////
 
-modules.blocks = '2026-November-26';
+modules.blocks = '2026-December-11';
 
 var SyntaxElementMorph;
 var BlockMorph;
@@ -5514,6 +5514,18 @@ BlockMorph.prototype.elementsAtLOC = function (definitions) {
         }
     }
     return elementLOC;
+};
+
+BlockMorph.prototype.codeLabel = function () {
+    var key = this.selector.substr(0, 5) === 'reify' ?
+            'reify' : this.selector,
+        code = key === 'reportGetVar' ? this.blockSpec
+            : this.isCustomBlock ? this.definition.codeMapping || ''
+                    : StageMorph.prototype.codeMappings[key] || '';
+    return code
+        .replace(/<[^>]*>/g, " _ ")
+        .replace(/\s+/g, " ")
+        .trim();
 };
 
 // Variable refactoring
