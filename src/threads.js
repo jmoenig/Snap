@@ -67,7 +67,7 @@ SpeechBubbleMorph*/
 
 /*jshint esversion: 11, bitwise: false, evil: true*/
 
-modules.threads = '2026-December-03';
+modules.threads = '2026-December-11';
 
 var ThreadManager;
 var Process;
@@ -1223,6 +1223,10 @@ Process.prototype.evaluateMultiSlot = function (multiSlot, argCount) {
     var inputs = this.context.inputs,
         ans, i;
     if (multiSlot.bindingID) {
+        if (multiSlot.bindingID instanceof Array &&
+                multiSlot.bindingID[0] === 'arguments') {
+            multiSlot.bindingID = Symbol.for('arguments');
+        }
         if (this.isCatchingErrors) {
             try {
                 ans = this.context.variables.getVar(multiSlot.bindingID);

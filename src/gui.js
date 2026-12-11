@@ -87,7 +87,7 @@ HatBlockMorph, ZOOM*/
 
 // Global stuff ////////////////////////////////////////////////////////
 
-modules.gui = '2026-December-03';
+modules.gui = '2026-December-11';
 
 // Declarations
 
