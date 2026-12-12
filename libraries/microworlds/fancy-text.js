@@ -335,21 +335,34 @@ var parseFraction = function (aString) {
     //   enclosed by brackets and separated by commas
     // Ex: ([(2/3),+,([4,*,45]/123)]/15)
 
-    return eval(
-        aString.replace(
-            /\(/gi,
-            (match) => 'new Fraction' + match + ''
-        ).replaceAll(
-            '\/',
-            ','
-        ).replace(
-            /[\+\-\*·]+/gi,
-            (match) => "'" + match + "'"
-        ).replaceAll(
-            '*',
-            '×'
-        )
-    );
+    if (!(String(aString).includes("(")) && !(String(aString).includes("["))) {
+        return String(aString).replaceAll("*", "\u00d7");
+    }
+    if (String(aString).charAt(0) === "[") {
+        return aString.replace("[", "").split("").reverse().join("").replace("]", "").split("").reverse().join("").split(/,(?![^\[]*\])/).map((it) => parseFraction(it));
+    }
+
+    const parse1 = aString.replace("(", "").split("").reverse().join("").replace(")", "").split("").reverse().join("");
+    // remove first ( and last )
+
+    let delIdx = 0;
+    let nestCount = 0;
+    parse1.split("").forEach((i, idx) => {
+        if (i === "(" || i === "[") {
+            nestCount++;
+        }
+        if (i === ")" || i === "]") {
+            nestCount--;
+        }
+        if ((i === "/" || i === ",") && nestCount === 0 && delIdx === 0) {
+            delIdx = idx;
+        }
+    });
+
+    const numer = parseFraction(parse1.slice(0,delIdx));
+    const denom = parseFraction(parse1.slice(delIdx+1));
+
+    return new Fraction(numer, denom);
 };
 
 function Fraction (numerator, denominator) {
