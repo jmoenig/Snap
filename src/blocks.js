@@ -164,7 +164,7 @@ CustomHatBlockMorph, GrayPaletteMorph, ZOOM*/
 
 // Global stuff ////////////////////////////////////////////////////////
 
-modules.blocks = '2026-December-11';
+modules.blocks = '2026-December-15';
 
 var SyntaxElementMorph;
 var BlockMorph;
@@ -1368,8 +1368,8 @@ SyntaxElementMorph.prototype.labelParts = {
     '%exp': {
         type: 'multi',
         slots: '%s',
-        defaults: 1,
-        tags: 'static widget'
+        defaults: 1
+        // tags: 'static widget'
     },
     '%sum': {
         type: 'multi',

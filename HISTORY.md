@@ -2,6 +2,9 @@
 
 ## in development:
 
+### 2026-12-15
+* blocks: made "list" reporter variadic, enabled "input list:" variant
+
 ## 12.4.5:
 * **Notable Fixes:**
     * fixed a serialization bug for variadic lambdas
