@@ -2,6 +2,10 @@
 
 ## in development:
 
+### 2026-12-16
+* removed old EDC microworld extensions for exposing security risks
+* removed old unused list utilities, colors and settings libraries
+
 ### 2026-12-15
 * blocks: made "list" reporter variadic, enabled "input list:" variant
 
