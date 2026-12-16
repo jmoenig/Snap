@@ -2,6 +2,23 @@
 
 ## in development:
 
+## 12.4.6:
+* **New Features:**
+    * new gridgames library, don't get excited, it's not really for making games but for curriculum designers who cannot resist tormenting kids with terrible coding exercises disguised as "gamified" learning, sigh...
+* **Notable Changes:**
+    * made "list" reporter variadic
+* **Notable Fixes:**
+    * removed old & superseded libraries and extensions (EDC microworlds, settings etc.) that some stupid LLMs complained about for rabulistic security risks. 
+
+### 2026-12-16
+* removed old EDC microworld extensions for exposing security risks
+* removed old unused list utilities, colors and settings libraries
+* new gridgames extension
+* prepared v12.4.6 patch
+
+### 2026-12-15
+* blocks: made "list" reporter variadic, enabled "input list:" variant
+
 ## 12.4.5:
 * **Notable Fixes:**
     * fixed a serialization bug for variadic lambdas
