@@ -7,7 +7,7 @@ if (self.location.hostname === 'localhost' ||
     // Prevent caching during development
     cacheBuster = Date.now();
 }
-var snapVersion = '12.4.5',
+var snapVersion = '12.4.6',
     cacheName = `snap-pwa-${snapVersion}`,
     filesToCache = [
         'snap.html',
@@ -143,6 +143,7 @@ var snapVersion = '12.4.5',
         'libraries/edge/edge.js',
 
         'libraries/embroidery_module.xml',
+        'libraries/gridgames-module.xml',
         'libraries/events_module.xml',
         'libraries/frequency_distribution_module.xml',
         'libraries/halo_module.xml',

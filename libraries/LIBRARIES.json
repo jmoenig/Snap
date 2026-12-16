@@ -3108,7 +3108,7 @@
   },
   {
     "fileName": "crayons.xml",
-    "name": "(old) Crayons",
+    "name": "Crayons",
     "description": "(legacy) Just the crayons, without the rest of the colors library.  Fast and simple.",
     "translations": {
       "ca": {
@@ -3144,6 +3144,36 @@
     ],
     "categories": [
       "pen"
+    ]
+  },
+  {
+    "fileName": "gridgames-module.xml",
+    "name": "Grid Games",
+    "description": "Design gamified board game coding exercises that let an emoji character traverse a grid of fields containing obstacles and collectibles",
+    "searchData": [
+      "forward",
+      "turn _",
+      "face _",
+      "move _",
+      "mark _",
+      "unmark _",
+      "while _ _",
+      "standing on _ ?",
+      "standing on item?",
+      "blocked?",
+      "field marked?",
+      "number of _ in inventory",
+      "pick up",
+      "put down",
+      "put _ down"
+    ],
+    "categories": [
+      "motion",
+      "pen",
+      "control",
+      "sensing",
+      "variables",
+      "emoji grid"
     ]
   }
 ]

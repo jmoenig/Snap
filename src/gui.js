@@ -87,11 +87,11 @@ HatBlockMorph, ZOOM*/
 
 // Global stuff ////////////////////////////////////////////////////////
 
-modules.gui = '2026-December-11';
+modules.gui = '2026-December-16';
 
 // Declarations
 
-var SnapVersion = '12.4.5';
+var SnapVersion = '12.4.6';
 
 var IDE_Morph;
 var ProjectDialogMorph;
