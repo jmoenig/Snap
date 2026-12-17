@@ -251,7 +251,7 @@ SnapTranslator.dict.ko = {
     'translator_e-mail':
         'janggoons@gmail.com',
     'last_changed':
-        '2015-01-21'
+        '2026-12-12'
 };
 
 SnapTranslator.dict.pt = {
