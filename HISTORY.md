@@ -2,6 +2,9 @@
 
 ## in development:
 
+### 2026-12-17
+* added "colors and crayons" library back, sorry, Brian!
+
 ## 12.4.6:
 * **New Features:**
     * new gridgames library, don't get excited, it's not really for making games but for curriculum designers who cannot resist tormenting kids with terrible coding exercises disguised as "gamified" learning, sigh...

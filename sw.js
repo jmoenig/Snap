@@ -132,6 +132,7 @@ var snapVersion = '12.4.6',
 
         'libraries/code2blocks_module.xml',
         'libraries/colors_module.xml',
+        'libraries/colors.xml',
         'libraries/continuations_module.xml',
         'libraries/costume_composition_module.xml',
         'libraries/crayons.xml',
