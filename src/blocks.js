@@ -3565,6 +3565,7 @@ BlockMorph.prototype.userSetSpec = function (spec) {
         old = this.abstractBlockSpec();
     tb.fullChanged();
     this.setSpec(spec);
+    this.fixLabelColor();
     tb.fullChanged();
     tb.scriptTarget().recordUserEdit(
         'scripts',
